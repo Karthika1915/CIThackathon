@@ -1,0 +1,7 @@
+﻿src/components/Dashboard.tsx(2,22): error TS6133: 'Trophy' is declared but its value is never read.
+src/components/Dashboard.tsx(3,23): error TS6133: 'Skill' is declared but its value is never read.
+src/components/TeamBuilder.tsx(2,10): error TS6133: 'Users' is declared but its value is never read.
+src/components/TeamBuilder.tsx(2,67): error TS6133: 'MapPin' is declared but its value is never read.
+src/components/TeamBuilder.tsx(72,42): error TS2304: Cannot find name 'Trophy'.
+src/mockData.ts(1,29): error TS2307: Cannot find module '../types' or its corresponding type declarations.
+src/utils/rankingEngine.ts(1,23): error TS6133: 'Skill' is declared but its value is never read.

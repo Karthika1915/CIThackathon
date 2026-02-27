@@ -1,0 +1,121 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+    font-family: Inter, system-ui, Avenir, Helvetica, Arial, sans-serif;
+    line-height: 1.5;
+    font-weight: 400;
+
+    color-scheme: light;
+    color: #0f172a;
+
+    font-synthesis: none;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+    margin: 0;
+    min-width: 320px;
+    min-height: 100vh;
+    background: #f8fafc;
+    background-image:
+        radial-gradient(at 0% 0%, rgba(59, 130, 246, 0.05) 0px, transparent 50%),
+        radial-gradient(at 100% 0%, rgba(139, 92, 246, 0.05) 0px, transparent 50%);
+}
+
+@layer components {
+    .glass-panel {
+        @apply backdrop-blur-2xl bg-white/40 border border-white/60 shadow-xl shadow-slate-200/50;
+        box-shadow:
+            inset 0 1px 1px rgba(255, 255, 255, 0.7),
+            0 20px 40px -20px rgba(15, 23, 42, 0.1);
+    }
+
+    .liquid-button {
+        @apply relative backdrop-blur-md bg-white/60 border border-white/80 rounded-2xl transition-all active:scale-95 text-slate-600 font-bold;
+        box-shadow:
+            inset 0 1px 2px rgba(255, 255, 255, 1),
+            inset 0 -1px 1px rgba(0, 0, 0, 0.05),
+            0 4px 12px rgba(15, 23, 42, 0.08);
+    }
+
+    .liquid-button-primary {
+        @apply relative backdrop-blur-2xl bg-blue-500/10 text-blue-600 rounded-2xl transition-all active:scale-95 overflow-hidden border border-white/60 font-black uppercase tracking-widest;
+        box-shadow:
+            inset 0 1px 2px rgba(255, 255, 255, 0.8),
+            0 8px 32px -8px rgba(37, 99, 235, 0.15);
+    }
+
+    .liquid-button-purple {
+        @apply relative backdrop-blur-2xl bg-purple-500/10 text-purple-600 rounded-2xl transition-all active:scale-95 overflow-hidden border border-white/60 font-black uppercase tracking-widest;
+        box-shadow:
+            inset 0 1px 2px rgba(255, 255, 255, 0.8),
+            0 8px 32px -8px rgba(139, 92, 246, 0.15);
+    }
+
+    .liquid-button-mint {
+        @apply relative backdrop-blur-2xl bg-emerald-500/10 text-emerald-600 rounded-2xl transition-all active:scale-95 overflow-hidden border border-white/60 font-black uppercase tracking-widest;
+        box-shadow:
+            inset 0 1px 2px rgba(255, 255, 255, 0.8),
+            0 8px 32px -8px rgba(16, 185, 129, 0.15);
+    }
+
+    .liquid-button-peach {
+        @apply relative backdrop-blur-2xl bg-orange-500/10 text-orange-600 rounded-2xl transition-all active:scale-95 overflow-hidden border border-white/60 font-black uppercase tracking-widest;
+        box-shadow:
+            inset 0 1px 2px rgba(255, 255, 255, 0.8),
+            0 8px 32px -8px rgba(249, 115, 22, 0.15);
+    }
+
+    .liquid-input {
+        @apply backdrop-blur-md bg-white/50 border border-white/80 rounded-2xl focus:outline-none focus:ring-2 focus:ring-blue-500/20 transition-all text-slate-900 font-bold;
+        box-shadow:
+            inset 0 1px 2px rgba(0, 0, 0, 0.05);
+    }
+}
+
+@layer utilities {
+    .no-scrollbar::-webkit-scrollbar {
+        display: none;
+    }
+
+    .no-scrollbar {
+        -ms-overflow-style: none;
+        scrollbar-width: none;
+    }
+
+    .mask-fade-edges {
+        mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+    }
+
+    .animate-bounce-subtle {
+        animation: bounce-subtle 3s infinite;
+    }
+}
+
+@keyframes bounce-subtle {
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-5px);
+    }
+}
+
+.custom-scrollbar::-webkit-scrollbar {
+    width: 6px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-track {
+    @apply bg-transparent;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+    @apply bg-slate-300/30 rounded-full hover:bg-slate-300/50 transition-colors;
+}
